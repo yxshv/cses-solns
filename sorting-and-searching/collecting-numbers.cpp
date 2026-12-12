@@ -47,7 +47,9 @@ int main() {
 
   Node* treenode = nullptr;
 
-  int ans = 1;
+  int ans = 0;
+
+  int largest = n;
 
   for (int i = 0; i < n; i++) {
 
@@ -55,7 +57,13 @@ int main() {
 
     cin >> x;
 
-    if (i == 0) {
+    if (x == largest) {
+      ans++;
+      largest--;
+      continue;
+    }
+
+    if (treenode == nullptr) {
       treenode = new Node{x};
     } else {
       Node* parentNode = findParentNode(treenode, x);
