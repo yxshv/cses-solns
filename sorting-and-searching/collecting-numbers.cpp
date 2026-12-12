@@ -51,6 +51,9 @@ int main() {
 
   int largest = n;
 
+  Node* largest_yet = nullptr;
+  Node* smallest_yet = nullptr;
+
   for (int i = 0; i < n; i++) {
 
     int x = 0;
@@ -65,18 +68,28 @@ int main() {
 
     if (treenode == nullptr) {
       treenode = new Node{x};
+
+      largest_yet = treenode;
+      smallest_yet = treenode;
     } else {
-      Node* parentNode = findParentNode(treenode, x);
+      Node* parentNode = (largest_yet->value < x) ? largest_yet : (smallest_yet->value > x ? smallest_yet : findParentNode(treenode, x));
 
       if (parentNode->value > x) {
         parentNode->left = new Node{x};
+        if (smallest_yet->value > x) {
+          smallest_yet = parentNode->left;
+        }
         ans++;
       } else if (parentNode->value == x-1) {
         parentNode->value = x;
       } else {
         parentNode->right = new Node{x, nullptr, parentNode->right};
+        if (largest_yet->value < x) {
+          largest_yet = parentNode->right;
+        }
         ans++;
       }
+
     }
   }
 
