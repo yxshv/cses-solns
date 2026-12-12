@@ -29,7 +29,8 @@ int main() {
 
     exists[x] = true;
   }
-
+  
+  delete[] exists;
 
   cout << ans << "\n";
 
